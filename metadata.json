@@ -1,0 +1,6 @@
+{
+  "name": "VirusBreak",
+  "description": "Interactive U.S. epidemiological outbreak simulator modeling viral transmission, incubation, quarantine, social distancing, and herd immunity across a 342 million population grid.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
