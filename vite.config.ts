@@ -1,3 +1,8 @@
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  // keep any other existing settings below
+});
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
