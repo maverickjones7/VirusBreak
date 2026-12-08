@@ -276,7 +276,16 @@ export const PopulationGrid: React.FC<PopulationGridProps> = ({
   useEffect(() => {
     const handleResize = () => drawGrid();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    const el = containerRef.current;
+    let observer: ResizeObserver | null = null;
+    if (el && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => drawGrid());
+      observer.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      observer?.disconnect();
+    };
   }, [drawGrid]);
 
   const getCellCoords = (clientX: number, clientY: number) => {
